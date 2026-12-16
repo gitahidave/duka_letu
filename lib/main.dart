@@ -6,8 +6,8 @@ import 'constants.dart';
 import 'firebase_options.dart';
 import 'style.dart';
 import 'providers/theme_provider.dart';
-import 'screens/login_screen.dart';
-import 'screens/main_screen.dart';
+import 'screens/auth/login_screen.dart';
+import 'screens/customer/main_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();

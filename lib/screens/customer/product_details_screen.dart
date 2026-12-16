@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/banner_image.dart';
+import '../../widgets/banner_image.dart';
 
 class ProductDetailsScreen extends StatelessWidget {
   const ProductDetailsScreen({

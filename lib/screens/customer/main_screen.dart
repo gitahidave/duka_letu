@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'dashboard_screen.dart';
+import '../dashboard_screen.dart';
 import 'products_screen.dart';
-import 'profile_screen.dart';
+import '../shared/profile_screen.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
