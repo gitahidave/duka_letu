@@ -1,12 +1,20 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'constants.dart';
+import 'firebase_options.dart';
 import 'style.dart';
 import 'providers/theme_provider.dart';
 import 'screens/login_screen.dart';
 import 'screens/main_screen.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  debugPrint('Firebase connected: ${Firebase.app().name}');
+
   runApp(
     MultiProvider(
       providers: [
@@ -30,7 +38,10 @@ class DukaLetuApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppStyle.lightTheme,
       darkTheme: AppStyle.darkTheme,
-      themeMode: themeProvider.themeMode as ThemeMode,
+      themeMode: ThemeMode.values.firstWhere(
+        (mode) => mode.name == themeProvider.themeMode.name,
+        orElse: () => ThemeMode.system,
+      ),
       initialRoute: AppRoutes.login,
       routes: {
         AppRoutes.login: (context) => const LoginScreen(),
