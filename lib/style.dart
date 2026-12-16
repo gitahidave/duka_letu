@@ -1,30 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'constants.dart';
 
-class AppColors {
-  AppColors._();
+class AppStyle {
+  AppStyle._();
 
-  static const Color primary = Color(0xFF2563EB);
-  static const Color error = Color(0xFFDC2626);
-
-  static const Color darkBackground = Color(0xFF0B1220);
-  static const Color darkSurface = Color(0xFF16213A);
-  static const Color darkText = Color(0xFFF1F5FF);
-}
-
-class AppTheme {
-  AppTheme._();
-
-  static ThemeData buildTheme({
+  static ThemeData _buildTheme({
     required Brightness brightness,
     required Color background,
     required Color surface,
     required Color text,
   }) {
-    final colorScheme = ColorScheme.fromSeed(
+    final baseScheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
       brightness: brightness,
+    );
+
+    final colorScheme = baseScheme.copyWith(
+      primary: AppColors.primary,
+      secondary: AppColors.secondary,
       surface: surface,
       error: AppColors.error,
+      onSurface: text,
     );
 
     return ThemeData(
@@ -92,15 +88,22 @@ class AppTheme {
             color: AppColors.error,
             width: 2,
           ),
-        ),dashboard
+        ),
       ),
     );
   }
 
-  static ThemeData get dark => buildTheme(
-        brightness: Brightness.dark,
-        background: AppColors.darkBackground,
-        surface: AppColors.darkSurface,
-        text: AppColors.darkText,
-      );
+  static final ThemeData lightTheme = _buildTheme(
+    brightness: Brightness.light,
+    background: AppColors.lightBackground,
+    surface: AppColors.lightSurface,
+    text: AppColors.lightText,
+  );
+
+  static final ThemeData darkTheme = _buildTheme(
+    brightness: Brightness.dark,
+    background: AppColors.darkBackground,
+    surface: AppColors.darkSurface,
+    text: AppColors.darkText,
+  );
 }
