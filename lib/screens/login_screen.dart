@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../constants.dart';
 import 'dashboard_screen.dart';
 
@@ -66,10 +66,14 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                Icon(
-                  Icons.storefront,
-                  size: 72,
-                  color: theme.colorScheme.primary,
+                Image.asset(
+                  AppImages.logo,
+                  height: 96,
+                  errorBuilder: (context, error, stackTrace) => Icon(
+                    Icons.storefront,
+                    size: 72,
+                    color: theme.colorScheme.primary,
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Text(

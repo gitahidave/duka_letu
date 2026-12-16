@@ -1,9 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'constants.dart';
 import 'style.dart';
 import 'providers/theme_provider.dart';
 import 'screens/login_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() {
   runApp(
@@ -29,8 +30,12 @@ class DukaLetuApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppStyle.lightTheme,
       darkTheme: AppStyle.darkTheme,
-      themeMode: themeProvider.themeMode,
-      home: const LoginScreen(),
+      themeMode: themeProvider.themeMode as ThemeMode,
+      initialRoute: AppRoutes.login,
+      routes: {
+        AppRoutes.login: (context) => const LoginScreen(),
+        AppRoutes.home: (context) => const MainScreen(),
+      },
     );
   }
 }

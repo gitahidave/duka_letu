@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'constants.dart';
 
 class AppStyle {
@@ -32,6 +32,10 @@ class AppStyle {
         backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: AppColors.navIndicator,
       ),
       textTheme: TextTheme(
         headlineMedium: TextStyle(

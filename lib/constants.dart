@@ -22,4 +22,17 @@ class AppColors {
   static const Color darkBackground = Color(0xFF0B1220);
   static const Color darkSurface = Color(0xFF16213A);
   static const Color darkText = Color(0xFFF1F5FF);
+
+  // Bottom bar highlight (20% blue)
+  static const Color navIndicator = Color(0x331F6FEB);
 }
+
+class AppImages {
+  static const String logo = 'assets/images/logo.png';
+  static const String banner = 'assets/images/banner.jpg';
+}
+
+class AppRoutes {
+  static const String login = '/login';
+  static const String home = '/home';
+} 

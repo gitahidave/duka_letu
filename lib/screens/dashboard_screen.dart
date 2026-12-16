@@ -1,7 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../constants.dart';
 import '../providers/theme_provider.dart';
+import '../widgets/banner_image.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key});
@@ -17,6 +18,8 @@ class DashboardScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text('Dashboard', style: theme.textTheme.headlineMedium),
+          const SizedBox(height: 16),
+          const BannerImage(),
           const SizedBox(height: 16),
           Row(
             children: [
