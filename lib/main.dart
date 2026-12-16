@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -42,7 +43,9 @@ class DukaLetuApp extends StatelessWidget {
         (mode) => mode.name == themeProvider.themeMode.name,
         orElse: () => ThemeMode.system,
       ),
-      initialRoute: AppRoutes.login,
+      initialRoute: FirebaseAuth.instance.currentUser == null
+          ? AppRoutes.login
+          : AppRoutes.home,
       routes: {
         AppRoutes.login: (context) => const LoginScreen(),
         AppRoutes.home: (context) => const MainScreen(),

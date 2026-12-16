@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../constants.dart';
 
@@ -19,12 +20,17 @@ class ProfileScreen extends StatelessWidget {
               child: Icon(Icons.person, size: 48),
             ),
             const SizedBox(height: 16),
-            Text('Duka Letu Admin', style: theme.textTheme.titleLarge),
+            Text(
+              FirebaseAuth.instance.currentUser?.email ?? 'Guest',
+              style: theme.textTheme.titleLarge,
+            ),
             const Spacer(),
             ElevatedButton.icon(
               icon: const Icon(Icons.logout),
               label: const Text('Logout'),
-              onPressed: () {
+              onPressed: () async {
+                await FirebaseAuth.instance.signOut();
+                if (!context.mounted) return;
                 Navigator.pushNamedAndRemoveUntil(
                   context,
                   AppRoutes.login,

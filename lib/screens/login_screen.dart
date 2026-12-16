@@ -1,6 +1,6 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../constants.dart';
-import 'dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,6 +14,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _obscure = true;
+  bool _loading = false;
 
   @override
   void dispose() {
@@ -22,7 +23,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // Validators: return an error message, or null when the value is valid
   String? _validateEmail(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Email is required';
@@ -44,15 +44,65 @@ class _LoginScreenState extends State<LoginScreen> {
     return null;
   }
 
-  void _login() {
-    // validate() runs every validator in the Form
-    if (_formKey.currentState!.validate()) {
-      // Demo only: real apps check the credentials with a server
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const DashboardScreen()),
-      );
+  String _friendlyMessage(String code) {
+    switch (code) {
+      case 'invalid-credential':
+      case 'user-not-found':
+      case 'wrong-password':
+        return 'Wrong email or password';
+      case 'invalid-email':
+        return 'That email address is not valid';
+      case 'user-disabled':
+        return 'This account has been disabled';
+      case 'too-many-requests':
+        return 'Too many attempts. Try again later';
+      case 'network-request-failed':
+        return 'No internet connection';
+      case 'email-already-in-use':
+        return 'An account with that email already exists';
+      case 'weak-password':
+        return 'Choose a stronger password';
+      default:
+        return 'Something went wrong. Please try again';
     }
+  }
+
+  Future<void> _authenticate(
+    Future<UserCredential> Function() authAction,
+  ) async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _loading = true);
+    try {
+      await authAction();
+      if (!mounted) return;
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_friendlyMessage(e.code))),
+      );
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _login() {
+    return _authenticate(
+      () => FirebaseAuth.instance.signInWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
+  }
+
+  Future<void> _register() {
+    return _authenticate(
+      () => FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
   }
 
   @override
@@ -88,6 +138,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       TextFormField(
                         controller: _emailController,
+                        enabled: !_loading,
                         keyboardType: TextInputType.emailAddress,
                         textInputAction: TextInputAction.next,
                         decoration: const InputDecoration(
@@ -99,9 +150,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 16),
                       TextFormField(
                         controller: _passwordController,
+                        enabled: !_loading,
                         obscureText: _obscure,
                         textInputAction: TextInputAction.done,
-                        onFieldSubmitted: (_) => _login(),
+                        onFieldSubmitted: (_) => _loading ? null : _login(),
                         decoration: InputDecoration(
                           labelText: 'Password',
                           prefixIcon: const Icon(Icons.lock_outline),
@@ -111,16 +163,30 @@ class _LoginScreenState extends State<LoginScreen> {
                                   ? Icons.visibility
                                   : Icons.visibility_off,
                             ),
-                            onPressed: () =>
-                                setState(() => _obscure = !_obscure),
+                            onPressed: _loading
+                                ? null
+                                : () => setState(() => _obscure = !_obscure),
                           ),
                         ),
                         validator: _validatePassword,
                       ),
                       const SizedBox(height: 24),
                       ElevatedButton(
-                        onPressed: _login,
-                        child: const Text('Login'),
+                        onPressed: _loading ? null : _login,
+                        child: _loading
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : const Text('Login'),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: _loading ? null : _register,
+                        child: const Text('Create account'),
                       ),
                     ],
                   ),

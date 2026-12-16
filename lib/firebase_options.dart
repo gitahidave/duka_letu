@@ -57,7 +57,6 @@ class DefaultFirebaseOptions {
     projectId: 'duka-letu-f5494',
     storageBucket: 'duka-letu-f5494.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyAXROYFWOuMMwS7ZPLm6Lk9Qu7gYRGydBw',
     appId: '1:1038049692412:ios:50ed8e33312a40ec5ca579',
@@ -66,7 +65,6 @@ class DefaultFirebaseOptions {
     storageBucket: 'duka-letu-f5494.firebasestorage.app',
     iosBundleId: 'com.example.dukaLetu',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyAXROYFWOuMMwS7ZPLm6Lk9Qu7gYRGydBw',
     appId: '1:1038049692412:ios:50ed8e33312a40ec5ca579',
