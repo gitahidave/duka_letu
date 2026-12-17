@@ -35,4 +35,10 @@ class AppImages {
 class AppRoutes {
   static const String login = '/login';
   static const String home = '/home';
+}
+
+class FirestorePaths {
+  static const String users = 'users';
+  static const String products = 'products';
+  static const String orders = 'orders';
 } 
