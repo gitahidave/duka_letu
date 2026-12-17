@@ -33,11 +33,6 @@ class AppImages {
   static const String banner = 'assets/images/banner.jpg';
 }
 
-class AppRoutes {
-  static const String login = '/login';
-  static const String home = '/home';
-}
-
 class FirestorePaths {
   static const String users = 'users';
   static const String products = 'products';
