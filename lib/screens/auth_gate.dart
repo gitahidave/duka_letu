@@ -7,7 +7,7 @@ import 'package:duka_letu/viewmodels/auth_viewmodel.dart';
 import 'package:duka_letu/viewmodels/cart_viewmodel.dart';
 import 'package:duka_letu/viewmodels/order_viewmodel.dart';
 import 'package:duka_letu/viewmodels/product_viewmodel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AuthGate extends StatelessWidget {
@@ -15,16 +15,14 @@ class AuthGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final session =
-        context.select<AuthViewModel, ({AuthStatus status, AppUser? user})>(
-      (vm) => (status: vm.status, user: vm.user),
-    );
+    final session = context
+        .select<AuthViewModel, ({AuthStatus status, AppUser? user})>(
+          (vm) => (status: vm.status, user: vm.user),
+        );
 
     switch (session.status) {
       case AuthStatus.loading:
-        return const Scaffold(
-          body: Center(child: CircularProgressIndicator()),
-        );
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
 
       case AuthStatus.unauthenticated:
         return const LoginScreen();
@@ -44,9 +42,7 @@ class AuthGate extends StatelessWidget {
             ChangeNotifierProvider(
               create: (_) => getIt<OrderViewModel>()..listen(user),
             ),
-            ChangeNotifierProvider(
-              create: (_) => getIt<CartViewModel>(),
-            ),
+            ChangeNotifierProvider(create: (_) => getIt<CartViewModel>()),
           ],
           child: user.isAdmin ? const AdminMainScreen() : const MainScreen(),
         );

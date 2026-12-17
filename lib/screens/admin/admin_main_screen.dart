@@ -2,7 +2,7 @@ import 'package:duka_letu/screens/admin/admin_orders_screen.dart';
 import 'package:duka_letu/screens/admin/admin_products_screen.dart';
 import 'package:duka_letu/viewmodels/auth_viewmodel.dart';
 import 'package:duka_letu/viewmodels/order_viewmodel.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AdminMainScreen extends StatefulWidget {
@@ -42,10 +42,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
           ),
         ],
       ),
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) {

@@ -2,7 +2,7 @@ import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/models/product.dart';
 import 'package:duka_letu/viewmodels/product_viewmodel.dart';
 import 'package:duka_letu/widgets/product_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AdminProductsScreen extends StatefulWidget {
@@ -100,7 +100,7 @@ class _AdminProductsScreenState extends State<AdminProductsScreen> {
       content = ListView.separated(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 88),
         itemCount: products.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 8),
+        separatorBuilder: (_, _) => const SizedBox(height: 8),
         itemBuilder: (context, index) {
           final product = products[index];
           return Card(
@@ -209,9 +209,7 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
     _price = TextEditingController(
       text: p == null ? '' : p.price.toStringAsFixed(0),
     );
-    _stock = TextEditingController(
-      text: p == null ? '' : p.stock.toString(),
-    );
+    _stock = TextEditingController(text: p == null ? '' : p.stock.toString());
     _imageUrl = TextEditingController(text: p?.imageUrl ?? '');
   }
 
@@ -269,11 +267,15 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _price,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(labelText: 'Price (KES)'),
                 validator: (v) {
                   final parsed = double.tryParse(v?.trim() ?? '');
-                  if (parsed == null || parsed < 0) return 'Enter a valid price';
+                  if (parsed == null || parsed < 0) {
+                    return 'Enter a valid price';
+                  }
                   return null;
                 },
               ),
@@ -284,7 +286,9 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
                 decoration: const InputDecoration(labelText: 'Stock quantity'),
                 validator: (v) {
                   final parsed = int.tryParse(v?.trim() ?? '');
-                  if (parsed == null || parsed < 0) return 'Enter a valid number';
+                  if (parsed == null || parsed < 0) {
+                    return 'Enter a valid number';
+                  }
                   return null;
                 },
               ),
@@ -297,7 +301,9 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _imageUrl,
-                decoration: const InputDecoration(labelText: 'Image URL (optional)'),
+                decoration: const InputDecoration(
+                  labelText: 'Image URL (optional)',
+                ),
               ),
             ],
           ),

@@ -2,7 +2,7 @@ import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/models/order_model.dart';
 import 'package:duka_letu/viewmodels/order_viewmodel.dart';
 import 'package:duka_letu/widgets/order_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class AdminOrdersScreen extends StatelessWidget {
@@ -143,7 +143,7 @@ class AdminOrdersScreen extends StatelessWidget {
           child: ListView.separated(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
             itemCount: orders.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final order = orders[index];
               return OrderCard(
@@ -157,10 +157,7 @@ class AdminOrdersScreen extends StatelessWidget {
                         _updateStatus(context, order, status),
                     itemBuilder: (_) => [
                       for (final status in OrderStatus.values)
-                        PopupMenuItem(
-                          value: status,
-                          child: Text(status.label),
-                        ),
+                        PopupMenuItem(value: status, child: Text(status.label)),
                     ],
                     child: const Padding(
                       padding: EdgeInsets.symmetric(

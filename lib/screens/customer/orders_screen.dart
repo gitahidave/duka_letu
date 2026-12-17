@@ -2,7 +2,7 @@ import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/models/order_model.dart';
 import 'package:duka_letu/viewmodels/order_viewmodel.dart';
 import 'package:duka_letu/widgets/order_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class OrdersScreen extends StatelessWidget {
@@ -16,10 +16,7 @@ class OrdersScreen extends StatelessWidget {
     if (ok) {
       showMessage(context, 'Order #${shortId(order.id)} cancelled');
     } else {
-      showMessage(
-        context,
-        vm.errorMessage ?? 'Could not cancel order',
-      );
+      showMessage(context, vm.errorMessage ?? 'Could not cancel order');
       vm.clearError();
     }
   }
@@ -36,10 +33,7 @@ class OrdersScreen extends StatelessWidget {
       body = Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(
-            vm.errorMessage!,
-            textAlign: TextAlign.center,
-          ),
+          child: Text(vm.errorMessage!, textAlign: TextAlign.center),
         ),
       );
     } else if (orders.isEmpty) {
@@ -48,7 +42,7 @@ class OrdersScreen extends StatelessWidget {
       body = ListView.separated(
         padding: const EdgeInsets.all(16),
         itemCount: orders.length,
-        separatorBuilder: (_, __) => const SizedBox(height: 12),
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final order = orders[index];
           final canCancel = order.status == OrderStatus.pending;
@@ -58,7 +52,9 @@ class OrdersScreen extends StatelessWidget {
             actions: [
               if (canCancel)
                 TextButton(
-                  onPressed: vm.busy ? null : () => _cancelOrder(context, order),
+                  onPressed: vm.busy
+                      ? null
+                      : () => _cancelOrder(context, order),
                   child: const Text('Cancel Order'),
                 ),
             ],
