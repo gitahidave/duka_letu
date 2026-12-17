@@ -1,6 +1,6 @@
 import 'package:duka_letu/constants.dart';
 import 'package:duka_letu/models/order_model.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.status});
@@ -10,9 +10,11 @@ class StatusChip extends StatelessWidget {
   Color _color(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
     return switch (status) {
-      OrderStatus.pending => isDark ? Colors.orange.shade300 : Colors.orange.shade800,
+      OrderStatus.pending =>
+        isDark ? Colors.orange.shade300 : Colors.orange.shade800,
       OrderStatus.processing => AppColors.primary,
-      OrderStatus.completed => isDark ? Colors.green.shade300 : Colors.green.shade700,
+      OrderStatus.completed =>
+        isDark ? Colors.green.shade300 : Colors.green.shade700,
       OrderStatus.cancelled => AppColors.error,
     };
   }
@@ -30,15 +32,9 @@ class StatusChip extends StatelessWidget {
       ),
       child: Text(
         status.label,
-        style: labelStyle?.copyWith(
-              color: color,
-              fontWeight: FontWeight.w600,
-            ) ??
-            TextStyle(
-              color: color,
-              fontWeight: FontWeight.w600,
-              fontSize: 12,
-            ),
+        style:
+            labelStyle?.copyWith(color: color, fontWeight: FontWeight.w600) ??
+            TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 12),
       ),
     );
   }

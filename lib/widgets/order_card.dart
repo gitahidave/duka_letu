@@ -1,7 +1,7 @@
 import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/models/order_model.dart';
 import 'package:duka_letu/widgets/status_chip.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OrderCard extends StatelessWidget {
   const OrderCard({
@@ -52,10 +52,7 @@ class OrderCard extends StatelessWidget {
               ),
             ],
             const SizedBox(height: 4),
-            Text(
-              formatDate(order.createdAt),
-              style: mutedStyle,
-            ),
+            Text(formatDate(order.createdAt), style: mutedStyle),
             const Divider(height: 20),
             for (final item in order.items) ...[
               Text(
@@ -71,10 +68,7 @@ class OrderCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('Total', style: theme.textTheme.titleMedium),
-                Text(
-                  formatKes(order.total),
-                  style: theme.textTheme.titleLarge,
-                ),
+                Text(formatKes(order.total), style: theme.textTheme.titleLarge),
               ],
             ),
             if (actions.isNotEmpty) ...[

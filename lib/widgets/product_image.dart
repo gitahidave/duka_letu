@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ProductImage extends StatelessWidget {
   const ProductImage({
@@ -36,10 +36,7 @@ class ProductImage extends StatelessWidget {
               height: 20,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : Icon(
-              Icons.image_outlined,
-              color: colors.onSurfaceVariant,
-            ),
+          : Icon(Icons.image_outlined, color: colors.onSurfaceVariant),
     );
   }
 
