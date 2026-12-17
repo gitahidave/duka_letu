@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 class AppConstants {
   static const String appName = 'Duka Letu';
   static const String themeKey = 'isDarkMode';
+  static const int lowStockLimit = 5;
   
   // SharedPreferences key
 }
