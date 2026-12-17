@@ -4,22 +4,27 @@ class AppConstants {
   static const String appName = 'Duka Letu';
   static const String themeKey = 'isDarkMode';
   static const int lowStockLimit = 5;
-  
+
   // SharedPreferences key
 }
 
+class AppRoutes {
+  static const String login = '/login';
+  static const String home = '/';
+}
+
 class AppColors {
-    // Brand colours
+  // Brand colours
   static const Color primary = Color(0xFF1F6FEB);
   static const Color secondary = Color(0xFFF5A623);
   static const Color error = Color(0xFFD32F2F);
-    
-    // Light theme
+
+  // Light theme
   static const Color lightBackground = Color(0xFFF6F9FF);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightText = Color(0xFF0F1F3D);
 
-    // Dark theme
+  // Dark theme
   static const Color darkBackground = Color(0xFF0B1220);
   static const Color darkSurface = Color(0xFF16213A);
   static const Color darkText = Color(0xFFF1F5FF);
@@ -37,4 +42,4 @@ class FirestorePaths {
   static const String users = 'users';
   static const String products = 'products';
   static const String orders = 'orders';
-} 
+}

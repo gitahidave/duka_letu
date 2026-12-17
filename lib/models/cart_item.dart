@@ -1,10 +1,7 @@
 import 'package:duka_letu/models/product.dart';
 
 class CartItem {
-  const CartItem({
-    required this.product,
-    this.quantity = 1,
-  });
+  const CartItem({required this.product, this.quantity = 1});
 
   final Product product;
   final int quantity;
@@ -12,14 +9,13 @@ class CartItem {
   int get safeQuantity => quantity < 1 ? 1 : quantity;
 
   double get subtotal {
-    final unitPrice = product.price.isFinite && product.price > 0 ? product.price : 0;
+    final unitPrice = product.price.isFinite && product.price > 0
+        ? product.price
+        : 0.0;
     return unitPrice * safeQuantity;
   }
 
-  CartItem copyWith({
-    Product? product,
-    int? quantity,
-  }) {
+  CartItem copyWith({Product? product, int? quantity}) {
     return CartItem(
       product: product ?? this.product,
       quantity: quantity ?? this.quantity,

@@ -31,7 +31,7 @@ class OrderItem {
   final int quantity;
 
   double get subtotal {
-    final safePrice = price.isFinite && price > 0 ? price : 0;
+    final safePrice = price.isFinite && price > 0 ? price : 0.0;
     final safeQty = quantity > 0 ? quantity : 0;
     return safePrice * safeQty;
   }
@@ -63,11 +63,11 @@ class OrderItem {
   }
 
   Map<String, dynamic> toMap() => {
-        'productId': productId.trim(),
-        'name': name.trim(),
-        'price': price.isFinite && price > 0 ? price : 0,
-        'quantity': quantity > 0 ? quantity : 0,
-      };
+    'productId': productId.trim(),
+    'name': name.trim(),
+    'price': price.isFinite && price > 0 ? price : 0,
+    'quantity': quantity > 0 ? quantity : 0,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -103,9 +103,9 @@ class OrderModel {
   final DateTime? createdAt;
 
   int get itemCount => items.fold(
-        0,
-        (sum, item) => sum + (item.quantity > 0 ? item.quantity : 0),
-      );
+    0,
+    (sum, item) => sum + (item.quantity > 0 ? item.quantity : 0),
+  );
 
   OrderModel copyWith({
     String? id,
@@ -134,7 +134,7 @@ class OrderModel {
   }) {
     final rawItems = map['items'] as List<dynamic>? ?? const [];
     final parsedItems = rawItems
-        .whereType()
+        .whereType<Map>()
         .map((e) => OrderItem.fromMap(Map<String, dynamic>.from(e)))
         .toList();
 
@@ -152,12 +152,12 @@ class OrderModel {
   }
 
   Map<String, dynamic> toMap() => {
-        'userId': userId.trim(),
-        'userEmail': userEmail.trim(),
-        'items': items.map((i) => i.toMap()).toList(),
-        'total': total.isFinite && total > 0 ? total : 0,
-        'status': status.name,
-      };
+    'userId': userId.trim(),
+    'userEmail': userEmail.trim(),
+    'items': items.map((i) => i.toMap()).toList(),
+    'total': total.isFinite && total > 0 ? total : 0,
+    'status': status.name,
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -174,12 +174,12 @@ class OrderModel {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        userId,
-        userEmail,
-        Object.hashAll(items),
-        total,
-        status,
-        createdAt,
-      );
+    id,
+    userId,
+    userEmail,
+    Object.hashAll(items),
+    total,
+    status,
+    createdAt,
+  );
 }
