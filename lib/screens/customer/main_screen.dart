@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../dashboard_screen.dart';
 import 'products_screen.dart';
 import '../shared/profile_screen.dart';
 
@@ -14,7 +13,6 @@ class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _tabs = const [
-    DashboardScreen(),
     ProductsScreen(),
     ProfileScreen(),
   ];
