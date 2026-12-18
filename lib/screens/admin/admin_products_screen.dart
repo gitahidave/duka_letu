@@ -1,7 +1,13 @@
+import 'package:duka_letu/constants.dart';
+import 'package:duka_letu/core/app_exception.dart';
 import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/models/product.dart';
+import 'package:duka_letu/services/cloudinary_service.dart';
 import 'package:duka_letu/viewmodels/product_viewmodel.dart';
 import 'package:duka_letu/widgets/product_image.dart';
+import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -198,6 +204,8 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
   late final TextEditingController _price;
   late final TextEditingController _stock;
   late final TextEditingController _imageUrl;
+  Uint8List? _imagePreview;
+  bool _uploadingImage = false;
 
   @override
   void initState() {
@@ -237,6 +245,64 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
       imageUrl: _imageUrl.text.trim(),
     );
     Navigator.pop(context, product);
+  }
+
+  Future<void> _uploadImage() async {
+    if (AppConstants.cloudinaryCloudName.isEmpty ||
+        AppConstants.cloudinaryUploadPreset.isEmpty) {
+      showMessage(
+        context,
+        'Configure CLOUDINARY_CLOUD_NAME and CLOUDINARY_UPLOAD_PRESET to upload images.',
+      );
+      return;
+    }
+
+    setState(() => _uploadingImage = true);
+    try {
+      final selectedImage = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+      );
+      if (selectedImage == null || !mounted) return;
+
+      final bytes = await selectedImage.readAsBytes();
+      if (!mounted) return;
+      setState(() => _imagePreview = bytes);
+
+      final cloudinary = CloudinaryService(
+        cloudName: AppConstants.cloudinaryCloudName,
+        uploadPreset: AppConstants.cloudinaryUploadPreset,
+      );
+      late final String imageUrl;
+      try {
+        imageUrl = await cloudinary.uploadBytes(
+          bytes,
+          filename: selectedImage.name.isEmpty
+              ? 'product.jpg'
+              : selectedImage.name,
+        );
+      } finally {
+        cloudinary.dispose();
+      }
+
+      if (!mounted) return;
+      setState(() => _imageUrl.text = imageUrl);
+      showMessage(context, 'Image uploaded');
+    } on AppException catch (error) {
+      if (mounted) showMessage(context, error.message);
+    } on PlatformException catch (error) {
+      if (mounted) {
+        showMessage(
+          context,
+          'Could not select image: ${error.message ?? error.code}',
+        );
+      }
+    } on http.ClientException catch (error) {
+      if (mounted) showMessage(context, 'Image upload failed: $error');
+    } on FormatException catch (error) {
+      if (mounted) showMessage(context, 'Invalid upload response: $error');
+    } finally {
+      if (mounted) setState(() => _uploadingImage = false);
+    }
   }
 
   @override
@@ -301,9 +367,43 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
               const SizedBox(height: 12),
               TextFormField(
                 controller: _imageUrl,
+                onChanged: (_) => setState(() {}),
                 decoration: const InputDecoration(
                   labelText: 'Image URL (optional)',
                 ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  OutlinedButton.icon(
+                    onPressed: _uploadingImage ? null : _uploadImage,
+                    icon: _uploadingImage
+                        ? const SizedBox(
+                            height: 18,
+                            width: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.upload),
+                    label: Text(_uploadingImage ? 'Uploading' : 'Upload'),
+                  ),
+                  const SizedBox(width: 12),
+                  if (_imagePreview != null || _imageUrl.text.trim().isNotEmpty)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: _imagePreview != null
+                          ? Image.memory(
+                              _imagePreview!,
+                              height: 56,
+                              width: 56,
+                              fit: BoxFit.cover,
+                            )
+                          : ProductImage(
+                              url: _imageUrl.text,
+                              height: 56,
+                              width: 56,
+                            ),
+                    ),
+                ],
               ),
             ],
           ),
@@ -311,11 +411,11 @@ class _ProductFormDialogState extends State<_ProductFormDialog> {
       ),
       actions: [
         TextButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: _uploadingImage ? null : () => Navigator.pop(context),
           child: const Text('Cancel'),
         ),
         FilledButton(
-          onPressed: _submit,
+          onPressed: _uploadingImage ? null : _submit,
           child: Text(isEditing ? 'Save' : 'Add'),
         ),
       ],

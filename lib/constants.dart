@@ -4,6 +4,12 @@ class AppConstants {
   static const String appName = 'Duka Letu';
   static const String themeKey = 'isDarkMode';
   static const int lowStockLimit = 5;
+  static const String cloudinaryCloudName = String.fromEnvironment(
+    'CLOUDINARY_CLOUD_NAME',
+  );
+  static const String cloudinaryUploadPreset = String.fromEnvironment(
+    'CLOUDINARY_UPLOAD_PRESET',
+  );
 
   // SharedPreferences key
 }

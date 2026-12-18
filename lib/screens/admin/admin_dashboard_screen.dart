@@ -1,3 +1,4 @@
+import 'package:duka_letu/core/ui_helpers.dart';
 import 'package:duka_letu/viewmodels/order_viewmodel.dart';
 import 'package:duka_letu/viewmodels/product_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,37 +12,34 @@ class AdminDashboardScreen extends StatelessWidget {
     final products = context.watch<ProductViewModel>();
     final orders = context.watch<OrderViewModel>();
 
-    return Scaffold(
-      appBar: AppBar(title: const Text('Admin Dashboard')),
-      body: GridView.count(
-        padding: const EdgeInsets.all(16),
-        crossAxisCount: 2,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        childAspectRatio: 1.35,
-        children: [
-          _MetricCard(
-            title: 'Products',
-            value: '${products.products.length}',
-            icon: Icons.inventory_2,
-          ),
-          _MetricCard(
-            title: 'Low stock',
-            value: '${products.lowStockCount}',
-            icon: Icons.warning_amber,
-          ),
-          _MetricCard(
-            title: 'Pending orders',
-            value: '${orders.pendingCount}',
-            icon: Icons.pending_actions,
-          ),
-          _MetricCard(
-            title: 'Revenue',
-            value: 'KES ${orders.revenue.toStringAsFixed(0)}',
-            icon: Icons.payments,
-          ),
-        ],
-      ),
+    return GridView.count(
+      padding: const EdgeInsets.all(16),
+      crossAxisCount: 2,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+      childAspectRatio: 1.35,
+      children: [
+        _MetricCard(
+          title: 'Products',
+          value: '${products.products.length}',
+          icon: Icons.inventory_2_outlined,
+        ),
+        _MetricCard(
+          title: 'Low stock',
+          value: '${products.lowStockCount}',
+          icon: Icons.warning_amber_outlined,
+        ),
+        _MetricCard(
+          title: 'Pending orders',
+          value: '${orders.pendingCount}',
+          icon: Icons.pending_actions_outlined,
+        ),
+        _MetricCard(
+          title: 'Revenue',
+          value: formatKes(orders.revenue),
+          icon: Icons.payments_outlined,
+        ),
+      ],
     );
   }
 }
@@ -59,6 +57,8 @@ class _MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -66,10 +66,21 @@ class _MetricCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon),
+            Icon(icon, color: theme.colorScheme.primary),
             const SizedBox(height: 8),
-            Text(title),
-            Text(value, style: Theme.of(context).textTheme.titleLarge),
+            Text(title, style: theme.textTheme.labelMedium),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
           ],
         ),
       ),

@@ -1,3 +1,4 @@
+import 'package:duka_letu/screens/admin/admin_dashboard_screen.dart';
 import 'package:duka_letu/screens/admin/admin_orders_screen.dart';
 import 'package:duka_letu/screens/admin/admin_products_screen.dart';
 import 'package:duka_letu/viewmodels/auth_viewmodel.dart';
@@ -15,7 +16,14 @@ class AdminMainScreen extends StatefulWidget {
 class _AdminMainScreenState extends State<AdminMainScreen> {
   int _currentIndex = 0;
 
+  static const List<String> _titles = [
+    'Admin Dashboard',
+    'Admin Inventory',
+    'Admin Orders',
+  ];
+
   static const List<Widget> _pages = [
+    AdminDashboardScreen(),
     AdminProductsScreen(),
     AdminOrdersScreen(),
   ];
@@ -33,7 +41,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_currentIndex == 0 ? 'Admin Inventory' : 'Admin Orders'),
+        title: Text(_titles[_currentIndex]),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout),
@@ -42,13 +50,21 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
           ),
         ],
       ),
-      body: IndexedStack(index: _currentIndex, children: _pages),
+      body: IndexedStack(
+        index: _currentIndex,
+        children: _pages,
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) {
           setState(() => _currentIndex = index);
         },
         destinations: [
+          const NavigationDestination(
+            icon: Icon(Icons.dashboard_outlined),
+            selectedIcon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
           const NavigationDestination(
             icon: Icon(Icons.inventory_2_outlined),
             selectedIcon: Icon(Icons.inventory_2),
